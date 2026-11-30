@@ -15,7 +15,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Home page
     'home.bio': 'College and self-taught engineer focused on software, data, AI, and investing. Currently working on backend, database, computer vision, trading, and machine learning technologies.',
     'home.latestProject': 'recent project',
-    'home.latestWriting': 'recent thought',
+    'home.latestWriting': 'recent mini essay',
     'home.email': 'email',
     'home.copied': 'copied!',
 
@@ -27,7 +27,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Sidebar
     'sidebar.home': 'home',
     'sidebar.projects': 'projects',
-    'sidebar.writing': 'thoughts',
+    'sidebar.writing': 'mini essays',
     'sidebar.ancestry': 'ancestry',
     'sidebar.research': 'research',
     'sidebar.seeMore': 'see more...',
@@ -36,7 +36,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Home page
     'home.bio': 'Ingeniero universitario y autodidacta enfocado en software, datos, IA e inversiones. Actualmente trabajando en tecnologías de backend, bases de datos, visión por computadora, trading y aprendizaje automático.',
     'home.latestProject': 'proyecto más reciente',
-    'home.latestWriting': 'pensamiento más reciente',
+    'home.latestWriting': 'mini ensayo más reciente',
     'home.email': 'correo',
     'home.copied': '¡copiado!',
 
@@ -48,7 +48,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Sidebar
     'sidebar.home': 'inicio',
     'sidebar.projects': 'proyectos',
-    'sidebar.writing': 'pensamientos',
+    'sidebar.writing': 'mini ensayos',
     'sidebar.ancestry': 'ascendencia',
     'sidebar.research': 'investigación',
     'sidebar.seeMore': 'ver más...',
