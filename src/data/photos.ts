@@ -57,6 +57,8 @@ export const albums: Album[] = [
       { id: 'lights', title: 'lights' },
       { id: 'city', title: 'city' },
       { id: 'deer', title: 'deer' },
+      { id: 'normal', title: 'normal' },
+      { id: 'temple2', title: 'temple2' },
     ],
   },
 ];
