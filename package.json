@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "photos": "node scripts/build-photos.mjs"
   },
   "dependencies": {
     "animejs": "^4.5.0",
@@ -28,6 +29,7 @@
     "eslint": "^8",
     "eslint-config-next": "14.2.15",
     "postcss": "^8",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }

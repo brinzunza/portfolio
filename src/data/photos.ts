@@ -1,8 +1,8 @@
+// Photo files live in public/images/{mini,grid,view}/<id>.webp, made by
+// `npm run photos -- <source images>` (scripts/build-photos.mjs).
 export interface Photo {
   id: string;
   title: string;
-  thumb: string; // ~1600px, shown in grids
-  full: string; // full resolution, shown when expanded
 }
 
 export interface Album {
@@ -12,23 +12,28 @@ export interface Album {
   photos: Photo[];
 }
 
+export type PhotoSize = 'mini' | 'grid' | 'view';
+
+// mini: album list thumbnails, grid: album tiles, view: full-screen viewer
+export const photoSrc = (id: string, size: PhotoSize) => `/images/${size}/${id}.webp`;
+
 export const albums: Album[] = [
   {
     id: 'abroad',
     title: 'abroad',
     coverId: 'nice',
     photos: [
-      { id: 'nice', title: 'nice', thumb: '/images/thumb/nice.jpg', full: '/images/full/nice.jpg' },
-      { id: 'boats', title: 'boats', thumb: '/images/thumb/boats.jpg', full: '/images/full/boats.jpg' },
-      { id: 'monaco', title: 'monaco', thumb: '/images/thumb/monaco.jpg', full: '/images/full/monaco.jpg' },
-      { id: 'statue', title: 'statue', thumb: '/images/thumb/statue.jpg', full: '/images/full/statue.jpg' },
-      { id: 'mallorca', title: 'mallorca', thumb: '/images/thumb/mallorca.jpg', full: '/images/full/mallorca.jpg' },
-      { id: 'razz', title: 'razz', thumb: '/images/thumb/razz.jpg', full: '/images/full/razz.jpg' },
-      { id: 'barca', title: 'barca', thumb: '/images/thumb/barca.jpg', full: '/images/full/barca.jpg' },
-      { id: 'buildings', title: 'buildings', thumb: '/images/thumb/buildings.jpg', full: '/images/full/buildings.jpg' },
-      { id: 'mountains', title: 'mountains', thumb: '/images/thumb/mountains.jpg', full: '/images/full/mountains.jpg' },
-      { id: 'nighttime', title: 'nighttime', thumb: '/images/thumb/nighttime.jpg', full: '/images/full/nighttime.jpg' },
-      { id: 'museum', title: 'museum', thumb: '/images/thumb/museum.jpg', full: '/images/full/museum.jpg' },
+      { id: 'nice', title: 'nice' },
+      { id: 'boats', title: 'boats' },
+      { id: 'monaco', title: 'monaco' },
+      { id: 'statue', title: 'statue' },
+      { id: 'mallorca', title: 'mallorca' },
+      { id: 'razz', title: 'razz' },
+      { id: 'barca', title: 'barca' },
+      { id: 'buildings', title: 'buildings' },
+      { id: 'mountains', title: 'mountains' },
+      { id: 'nighttime', title: 'nighttime' },
+      { id: 'museum', title: 'museum' },
     ],
   },
   {
@@ -36,9 +41,9 @@ export const albums: Album[] = [
     title: 'the bay',
     coverId: 'landscape',
     photos: [
-      { id: 'landscape', title: 'landscape', thumb: '/images/thumb/landscape.jpg', full: '/images/full/landscape.jpg' },
-      { id: 'nature', title: 'nature', thumb: '/images/thumb/nature.jpg', full: '/images/full/nature.jpg' },
-      { id: 'flowers', title: 'flowers', thumb: '/images/thumb/flowers.jpg', full: '/images/full/flowers.jpg' },
+      { id: 'landscape', title: 'landscape' },
+      { id: 'nature', title: 'nature' },
+      { id: 'flowers', title: 'flowers' },
     ],
   },
 ];

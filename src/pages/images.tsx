@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { animate, stagger } from 'animejs';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { albums, Photo } from '../data/photos';
+import { albums, Photo, photoSrc } from '../data/photos';
 import { useLanguage } from '../context/LanguageContext';
 
 // Grid tile for photo i (used as the zoom origin/target)
@@ -55,6 +55,15 @@ function Lightbox({
   const firstIndex = useRef(index);
 
   useEffect(() => setLoaded(false), [index]);
+
+  // load the next/previous photos in the background so the arrows feel instant
+  useEffect(() => {
+    if (photos.length < 2) return;
+    for (const d of [1, -1]) {
+      const p = photos[(index + d + photos.length) % photos.length];
+      new Image().src = photoSrc(p.id, 'view');
+    }
+  }, [index, photos]);
 
   // open: grow from the clicked tile
   useLayoutEffect(() => {
@@ -140,14 +149,14 @@ function Lightbox({
     >
       <div ref={backdropRef} className="absolute inset-0 bg-black/95" style={{ opacity: 0 }} />
 
-      {/* thumb shows instantly; full-res fades in over it once loaded */}
+      {/* grid image (already cached) shows instantly; the 2560px view version fades in over it */}
       <div
         ref={frameRef}
         className="relative overflow-hidden rounded-xl will-change-transform"
         style={{ width: size.w, height: size.h }}
       >
         <img
-          src={photo.thumb}
+          src={photoSrc(photo.id, 'grid')}
           alt={photo.title}
           // tile may not have loaded yet (lazy), so correct the shape once this one has
           onLoad={(e) => {
@@ -159,8 +168,8 @@ function Lightbox({
           draggable={false}
         />
         <img
-          key={photo.full}
-          src={photo.full}
+          key={photo.id}
+          src={photoSrc(photo.id, 'view')}
           alt=""
           aria-hidden="true"
           onLoad={() => setLoaded(true)}
@@ -258,7 +267,7 @@ function AlbumList() {
               {a.photos.slice(0, 3).map((p) => (
                 <img
                   key={p.id}
-                  src={p.thumb}
+                  src={photoSrc(p.id, 'mini')}
                   alt=""
                   loading="lazy"
                   className="album-mini h-[1.1em] w-auto aspect-[4/3] object-cover rounded-[0.12em]"
@@ -310,7 +319,7 @@ const Images: React.FC = () => {
                   aria-label={photo.title}
                 >
                   <img
-                    src={photo.thumb}
+                    src={photoSrc(photo.id, 'grid')}
                     alt={photo.title}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
