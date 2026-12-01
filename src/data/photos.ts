@@ -61,4 +61,13 @@ export const albums: Album[] = [
       { id: 'temple2', title: 'temple2' },
     ],
   },
+  {
+    id: 'china',
+    title: 'china',
+    coverId: 'food',
+    photos: [
+      { id: 'food', title: 'food' },
+      { id: 'street', title: 'street' },
+    ],
+  },
 ];
