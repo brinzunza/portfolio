@@ -46,4 +46,17 @@ export const albums: Album[] = [
       { id: 'flowers', title: 'flowers' },
     ],
   },
+  {
+    id: 'japan',
+    title: 'japan',
+    coverId: 'tokyo',
+    photos: [
+      { id: 'walking', title: 'walking' },
+      { id: 'tokyo', title: 'tokyo' },
+      { id: 'temple', title: 'temple' },
+      { id: 'lights', title: 'lights' },
+      { id: 'city', title: 'city' },
+      { id: 'deer', title: 'deer' },
+    ],
+  },
 ];
