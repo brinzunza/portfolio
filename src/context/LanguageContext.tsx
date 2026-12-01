@@ -30,6 +30,8 @@ const translations: Record<Language, Record<string, string>> = {
     'sidebar.writing': 'mini essays',
     'sidebar.ancestry': 'ancestry',
     'sidebar.research': 'research',
+    'sidebar.images': 'images',
+    'images.albums': 'albums',
     'sidebar.seeMore': 'see more...',
   },
   es: {
@@ -51,6 +53,8 @@ const translations: Record<Language, Record<string, string>> = {
     'sidebar.writing': 'mini ensayos',
     'sidebar.ancestry': 'ascendencia',
     'sidebar.research': 'investigación',
+    'sidebar.images': 'imágenes',
+    'images.albums': 'álbumes',
     'sidebar.seeMore': 'ver más...',
   }
 };

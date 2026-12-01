@@ -182,6 +182,18 @@ export default function Sidebar({ projects = [], onMobileClose }: SidebarProps) 
 
         <li>
           <Link
+            href="/images"
+            onClick={handleNavClick}
+            className={`block py-2 font-roundel transition-all ${
+              isActive('/images') ? 'text-black' : 'text-black/40 hover:text-black'
+            }`}
+          >
+            {t('sidebar.images')}
+          </Link>
+        </li>
+
+        <li>
+          <Link
             href="/ancestry"
             onClick={handleNavClick}
             className={`block py-2 font-roundel transition-all ${
