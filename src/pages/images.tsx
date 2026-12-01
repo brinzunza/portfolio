@@ -278,6 +278,12 @@ const Images: React.FC = () => {
   const albumId = typeof router.query.album === 'string' ? router.query.album : null;
   const album = albums.find((a) => a.id === albumId) || null;
   const [open, setOpen] = useState<number | null>(null);
+  // set after mount so server and first client render match (no hydration mismatch)
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (router.isReady) setReady(true);
+  }, [router.isReady]);
 
   useEffect(() => setOpen(null), [albumId]);
 
@@ -287,7 +293,7 @@ const Images: React.FC = () => {
     <div className="py-[25vh] px-8 md:px-16">
       {/* query (?album=) is empty until the router is ready; render nothing before then so
           a direct album link doesn't flash the album list first */}
-      <div className={`max-w-4xl ${router.isReady ? '' : 'invisible'}`}>
+      <div className={`max-w-4xl ${ready ? '' : 'invisible'}`}>
         {album ? (
           <>
             <Link href="/images" className="text-sm text-black/40 hover:text-black transition-colors">

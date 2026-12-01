@@ -31,4 +31,14 @@ export const albums: Album[] = [
       { id: 'museum', title: 'museum', thumb: '/images/thumb/museum.jpg', full: '/images/full/museum.jpg' },
     ],
   },
+  {
+    id: 'bay',
+    title: 'the bay',
+    coverId: 'landscape',
+    photos: [
+      { id: 'landscape', title: 'landscape', thumb: '/images/thumb/landscape.jpg', full: '/images/full/landscape.jpg' },
+      { id: 'nature', title: 'nature', thumb: '/images/thumb/nature.jpg', full: '/images/full/nature.jpg' },
+      { id: 'flowers', title: 'flowers', thumb: '/images/thumb/flowers.jpg', full: '/images/full/flowers.jpg' },
+    ],
+  },
 ];
